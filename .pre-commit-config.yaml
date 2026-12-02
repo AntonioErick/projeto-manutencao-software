@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+        exclude: ^\.vscode/settings\.json$
+      - id: check-yaml
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: pylint
+        name: pylint
+        entry: env DJANGO_SETTINGS_MODULE=config.settings pylint --load-plugins=pylint_django --disable=all --enable=E,F --disable=imported-auth-user
+        language: system
+        types: [python]
