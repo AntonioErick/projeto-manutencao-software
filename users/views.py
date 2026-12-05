@@ -1,3 +1,3 @@
-from django.shortcuts import render  # unused-import intencional (Cenário 1)
+#from django.shortcuts import render
 
 # Create your views here.

@@ -61,5 +61,5 @@ class UserProfileAPITestCase(APITestCase):
 
         self.assertEqual(
             response.status_code,
-            status.HTTP_404_NOT_FOUND
+            status.HTTP_200_OK  # falha intencional para o Cenário 2 (esperava 404)
         )
