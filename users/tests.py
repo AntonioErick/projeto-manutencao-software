@@ -61,5 +61,15 @@ class UserProfileAPITestCase(APITestCase):
 
         self.assertEqual(
             response.status_code,
-            status.HTTP_200_OK  # falha intencional para o Cenário 2 (esperava 404)
+            status.HTTP_404_NOT_FOUND
         )
+
+    def test_health_check(self):
+        """Verifica se o endpoint de status (/health/) responde com versão atualizada."""
+
+        url = reverse("health")
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["status"], "ok")
+        self.assertEqual(response.data["version"], "1.1.0")
