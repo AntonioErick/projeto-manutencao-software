@@ -40,3 +40,4 @@ typing_extensions==4.7.1
 uritemplate==4.1.1
 virtualenv==21.15.14
 pytest-cov==7.1.0
+gunicorn==27.0.1

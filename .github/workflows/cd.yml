@@ -1,0 +1,33 @@
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ec2
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Só implanta se a CI terminou com SUCESSO e foi disparada por push na main
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: [self-hosted, linux, ec2]
+
+    steps:
+      - name: Baixar exatamente o commit aprovado pela CI
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Atualizar aplicação na EC2
+        env:
+          GITHUB_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: bash scripts/deploy.sh
