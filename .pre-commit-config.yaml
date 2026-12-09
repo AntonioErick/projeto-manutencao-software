@@ -12,6 +12,6 @@ repos:
     hooks:
       - id: pylint
         name: pylint
-        entry: env PYTHONPATH, DJANGO_SETTINGS_MODULE=config.settings pylint --load-plugins=pylint_django --disable=all --enable=E,F,W --disable=imported-auth-user
+        entry: env PYTHONPATH=. DJANGO_SETTINGS_MODULE=config.settings pylint --load-plugins=pylint_django --disable=all --enable=E,F,W --disable=imported-auth-user
         language: system
         types: [python]
